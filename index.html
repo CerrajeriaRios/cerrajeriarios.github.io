@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cerrajería Ríos | Tecnicos en cerrajería</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#050e17',
+                            900: '#091d2c',
+                            800: '#0f293d',
+                            700: '#163a56',
+                        },
+                        steel: {
+                            btn: '#234b6e',
+                            hover: '#2d5f8a',
+                        },
+                        whatsapp: {
+                            DEFAULT: '#25D366',
+                            dark: '#128C7E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo azul marino oscuro #091d2c con profundidad sutil */
+        body {
+            background-color: #091d2c;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(35, 75, 110, 0.35) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(20, 52, 80, 0.35) 0%, transparent 50%),
+                linear-gradient(180deg, #071622 0%, #091d2c 50%, #06131e 100%);
+            color: #f8fafc;
+        }
+
+        /* Sombras de texto para máximo contraste */
+        .hero-text-shadow {
+            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.9), 0 1px 4px rgba(0, 0, 0, 0.95);
+        }
+
+        .header-text-shadow {
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+        }
+
+        /* Estilo fiel de tarjetas con borde blanco redondeado */
+        .service-card {
+            background: linear-gradient(180deg, rgba(13, 36, 56, 0.82) 0%, rgba(8, 23, 36, 0.94) 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: #ffffff;
+            box-shadow: 0 18px 34px -6px rgba(0, 0, 0, 0.75), 0 0 18px rgba(56, 189, 248, 0.18);
+        }
+
+        /* Botón LLAMAR AHORA (#234b6e con borde blanco) */
+        .btn-call {
+            background: linear-gradient(180deg, #28557c 0%, #234b6e 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            transition: all 0.2s ease;
+        }
+
+        .btn-call:hover {
+            background: linear-gradient(180deg, #326896 0%, #28567e 100%);
+            border-color: #ffffff;
+            transform: scale(1.02);
+        }
+
+        /* Botón CHATEAR POR WHATSAPP (oscuro/transparente con borde #25D366) */
+        .btn-whatsapp {
+            background: linear-gradient(180deg, rgba(16, 54, 37, 0.82) 0%, rgba(10, 36, 24, 0.9) 100%);
+            border: 1.5px solid #25D366;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(37, 211, 102, 0.25);
+            transition: all 0.2s ease;
+        }
+
+        .btn-whatsapp:hover {
+            background: linear-gradient(180deg, rgba(22, 74, 51, 0.92) 0%, rgba(14, 50, 34, 0.96) 100%);
+            border-color: #5ee691;
+            transform: scale(1.02);
+        }
+
+        /* Animaciones suaves para transiciones de vista y número revelado */
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-view {
+            animation: fadeInSlide 0.35s ease-out forwards;
+        }
+
+        @keyframes pulseBorder {
+            0%, 100% { border-color: rgba(255, 255, 255, 0.85); box-shadow: 0 0 15px rgba(35, 75, 110, 0.6); }
+            50% { border-color: #38bdf8; box-shadow: 0 0 24px rgba(56, 189, 248, 0.45); }
+        }
+
+        .phone-reveal-box {
+            animation: fadeInSlide 0.28s ease-out forwards, pulseBorder 2.5s infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-500 selection:text-white">
+
+    <!-- ==================== ENCABEZADO (HEADER) ==================== -->
+    <header class="w-full bg-[#051324] border-b border-white/15 py-3.5 px-4 sm:px-8 sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <!-- Logo Luna Creciente con Lentes Oscuros, Chaqueta de Cuero y Llaves + Título y Subtítulo -->
+            <button onclick="navigateTo('home')" class="flex items-center gap-3.5 sm:gap-4 text-left group focus:outline-none">
+                <div class="w-14 h-14 sm:w-16 sm:h-16 flex-shrink-0 relative flex items-center justify-center rounded-full bg-black border-1 border-white/80 shadow-[0_4px_14px_rgba(0,0,0,0.75)] overflow-hidden transition-transform duration-300 group-hover:scale-105">
+                    <!-- Recreación vectorial fiel a IMG-20261209-WA0005 (1).jpg -->
+                    <svg viewBox="0 0 200 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="moonFaceGrad" x1="25%" y1="10%" x2="80%" y2="90%">
+                                <stop offset="0%" stop-color="#ffffff"/>
+                                <stop offset="55%" stop-color="#e2e8f0"/>
+                                <stop offset="100%" stop-color="#94a3b8"/>
+                            </linearGradient>
+                            <linearGradient id="jacketGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#27272a"/>
+                                <stop offset="50%" stop-color="#18181b"/>
+                                <stop offset="100%" stop-color="#09090b"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Fondo negro circular -->
+                        <rect width="200" height="200" fill="#050505"/>
+                       
+                        <!-- Cuerpo / Chaqueta de cuero negra dentro del círculo -->
+                        <g>
+                            <path d="M44 156 C52 126, 76 112, 108 112 C136 112, 156 128, 162 154 C146 172, 124 182, 100 182 C76 182, 56 172, 44 156 Z" fill="url(#jacketGrad)" stroke="#ffffff" stroke-width="2.5"/>
+                            <!-- Solapas de chaqueta biker -->
+                            <path d="M84 114 L74 138 L94 146 L96 122 Z" fill="#3f3f46" stroke="#e4e4e7" stroke-width="1.5"/>
+                            <path d="M126 116 L142 138 L124 148 L118 122 Z" fill="#3f3f46" stroke="#e4e4e7" stroke-width="1.5"/>
+                            <!-- Camiseta oscura interior -->
+                            <path d="M94 120 L120 120 L124 176 L88 176 Z" fill="#09090b"/>
+                            <!-- Cremalleras y detalles metálicos -->
+                            <line x1="132" y1="142" x2="144" y2="165" stroke="#a1a1aa" stroke-width="1.8" stroke-dasharray="2 2"/>
+                            <circle cx="79" cy="134" r="1.5" fill="#ffffff"/>
+                            <circle cx="135" cy="135" r="1.5" fill="#ffffff"/>
+                        </g>
+
+                        <!-- Cabeza de Luna Creciente con rostro sonriente -->
+                        <g>
+                            <!-- Contorno blanco exterior tipo sticker -->
+                            <path d="M138 22 C96 28, 72 64, 78 102 C82 124, 102 140, 128 140 C112 124, 108 98, 118 72 C126 52, 136 34, 144 22 Z" fill="url(#moonFaceGrad)" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+                            <path d="M138 22 C96 28, 72 64, 78 102 C82 124, 102 140, 128 140 C112 124, 108 98, 118 72 C126 52, 136 34, 144 22 Z" fill="url(#moonFaceGrad)" stroke="#18181b" stroke-width="2" stroke-linejoin="round"/>
+                            <!-- Cráteres lunares sutiles -->
+                            <ellipse cx="95" cy="52" rx="4" ry="6" transform="rotate(20 95 52)" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+                            <circle cx="88" cy="64" r="2.8" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+                            <circle cx="114" cy="128" r="2.2" fill="#cbd5e1"/>
+                            <!-- Oreja caricatura -->
+                            <path d="M77 84 C70 82, 69 96, 78 98" fill="#e2e8f0" stroke="#18181b" stroke-width="2"/>
+                            <!-- Ceja -->
+                            <path d="M93 69 Q102 64, 110 68" stroke="#18181b" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Nariz prominente de la luna -->
+                            <path d="M112 84 L123 94 L111 98" fill="#f1f5f9" stroke="#18181b" stroke-width="2.2" stroke-linejoin="round"/>
+                            <!-- Lentes oscuros Wayfarer -->
+                            <path d="M78 78 L91 77 L93 74 L112 75 L114 77 L127 78 L126 83 L123 90 C121 93, 114 93, 111 89 L108 82 L104 82 L101 89 C98 93, 90 93, 88 89 L86 82 L78 82 Z" fill="#09090b" stroke="#ffffff" stroke-width="1.2"/>
+                            <!-- Brillo en los lentes -->
+                            <line x1="91" y1="78" x2="96" y2="87" stroke="#ffffff" stroke-width="1.3" opacity="0.65"/>
+                            <line x1="112" y1="78" x2="117" y2="87" stroke="#ffffff" stroke-width="1.3" opacity="0.65"/>
+                            <!-- Sonrisa amplia con dientes blancos -->
+                            <path d="M92 103 C100 110, 112 110, 118 104 C116 116, 100 118, 92 103 Z" fill="#ffffff" stroke="#18181b" stroke-width="2"/>
+                            <line x1="95" y1="108" x2="115" y2="108" stroke="#18181b" stroke-width="1.2"/>
+                        </g>
+
+                        <!-- Mano derecha en primer plano sosteniendo argolla con llaves y control -->
+                        <g>
+                            <!-- Puño/mano -->
+                            <path d="M36 122 C36 108, 48 100, 62 102 C70 103, 76 110, 74 120 C72 128, 62 132, 52 130 C42 129, 36 126, 36 122 Z" fill="#f8fafc" stroke="#18181b" stroke-width="2.5"/>
+                            <!-- Dedos doblados -->
+                            <path d="M44 114 V126 M52 113 V127 M60 114 V127" stroke="#18181b" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Argolla metálica -->
+                            <circle cx="62" cy="133" r="8" stroke="#e4e4e7" stroke-width="2.8" fill="none"/>
+                            <circle cx="62" cy="133" r="8" stroke="#18181b" stroke-width="1" fill="none"/>
+                            <!-- Llave metálica izquierda -->
+                            <g transform="translate(46, 138) rotate(14)">
+                                <rect x="0" y="0" width="16" height="14" rx="3" fill="#e4e4e7" stroke="#18181b" stroke-width="1.8"/>
+                                <rect x="4" y="14" width="8" height="24" fill="#d4d4d8" stroke="#18181b" stroke-width="1.6"/>
+                                <path d="M12 22 H15 V26 H12 M12 30 H15 V35 H12" stroke="#18181b" stroke-width="1.6"/>
+                            </g>
+                            <!-- Llave central -->
+                            <g transform="translate(58, 141) rotate(2)">
+                                <rect x="0" y="0" width="6" height="32" fill="#a1a1aa" stroke="#18181b" stroke-width="1.6"/>
+                            </g>
+                            <!-- Control remoto negro con 3 botones blancos -->
+                            <g transform="translate(65, 139) rotate(-14)">
+                                <rect x="0" y="0" width="18" height="34" rx="5" fill="#18181b" stroke="#ffffff" stroke-width="1.6"/>
+                                <rect x="5" y="5" width="8" height="6" rx="1.5" fill="#ffffff"/>
+                                <rect x="5" y="14" width="8" height="6" rx="1.5" fill="#ffffff"/>
+                                <rect x="5" y="23" width="8" height="6" rx="1.5" fill="#ffffff"/>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-heading font-bold text-2xl sm:text-3xl tracking-tight text-white header-text-shadow group-hover:text-sky-200 transition-colors">
+                        Cerrajería Ríos
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-300 font-normal tracking-wide">
+                        ¿Perdió su llave o la quebró?
+                    </p>
+                </div>
+            </button>
+
+            <!-- Navegación rápida / Botón Volver cuando se está en una subpágina -->
+            <nav class="flex items-center gap-2 sm:gap-3">
+                <button id="header-back-btn" onclick="navigateTo('home')" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-lg bg-steel-btn hover:bg-steel-hover border border-white/70 text-white text-xs sm:text-sm font-semibold transition-all shadow-md">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/>
+                    </svg>
+                    <span>Volver al Inicio</span>
+                </button>
+               <!-- <div id="header-quick-links" class="hidden md:flex items-center gap-4 text-xs font-medium text-slate-300"> -->
+                 <!--   <button onclick="navigateTo('residencial')" class="hover:text-white transition-colors">Residencial</button> -->
+                 <!--   <span class="text-white/20">|</span> -->
+                 <!--   <button onclick="navigateTo('automotriz')" class="hover:text-white transition-colors">Automotriz</button> -->
+                 <!--   <span class="text-white/20">|</span> -->
+                  <!--  <button onclick="navigateTo('comercial')" class="hover:text-white transition-colors">Comercial</button> -->
+                  <!--  <span class="text-white/20">|</span> -->
+                 <!--   <a href="#ubicacion" onclick="navigateTo('home')" class="hover:text-white transition-colors">Ubicación</a> -->
+              <!--  </div> -->
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== CONTENIDO PRINCIPAL (SPA) ==================== -->
+    <main class="flex-grow">
+
+        <!-- =================================================================== -->
+        <!-- VISTA PRINCIPAL: INICIO (HOME)                                      -->
+        <!-- =================================================================== -->
+        <div id="view-home" class="animate-view">
+
+            <!-- SECCIÓN PRINCIPAL (HERO) -->
+            <section class="relative w-full overflow-hidden border-b border-white/15 bg-[#331a12]">
+                <!-- Recreación exacta y nítida de la imagen horizontal 1786375307609 (1)_2.png:
+                     Superficie completa de madera oscura caoba/nogal de borde a borde, llave flip de 4 botones,
+                     argolla metálica, llave Toyota y llave Honda con iluminación natural cálida sin velo oscuro -->
+                    
+                <div class="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
+                   
+
+                                  <a href="https://ejemplo.com">
+    <img src="baner.png" alt="Descripción del banner" style="width: 100%; height: auto;">
+  </a>
+                 
+
+                       
+                               
+                      
+                </div>
+
+                <!-- Contenido centrado del Hero -->
+                <div class="relative z-10 max-w-4xl mx-auto px-4 py-14 sm:py-20 md:py-24 text-center flex flex-col items-center">
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-5xl md:text-[52px] text-white tracking-tight hero-text-shadow leading-tight">
+                        Cerrajería 
+                    </h2>
+                    <p class="mt-2.5 sm:mt-3 text-base sm:text-xl md:text-2xl text-slate-100 font-normal hero-text-shadow max-w-2xl">
+                        Servicio en Quetzaltenango y Alrededores
+                    </p>
+
+                    <!-- Botones de Acción Principales -->
+                    <div class="mt-7 sm:mt-8 flex flex-col items-center gap-3.5 w-full max-w-xs sm:max-w-sm">
+                        
+                        <!-- Botón 1: LLAMAR AHORA -->
+                        <button 
+                            id="btn-llamar-ahora"
+                            onclick="toggleCallNumber()" 
+                            class="btn-call w-full py-3.5 px-6 rounded-lg flex items-center justify-center gap-3 text-white font-heading font-bold text-sm sm:text-base tracking-wider uppercase cursor-pointer"
+                        >
+                            <!-- Ícono de teléfono -->
+                            <svg class="w-5 h-5 text-white flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+                            </svg>
+                            <span>LLAMAR AHORA</span>
+                        </button>
+
+                        <!-- Panel desplegable al presionar "LLAMAR AHORA" mostrando el número 50566272 -->
+                        <div id="call-number-panel" class="hidden w-full phone-reveal-box bg-[#071622]/95 border-2 border-white rounded-xl p-4 text-center shadow-2xl">
+                            <p class="text-xs uppercase tracking-widest text-sky-300 font-semibold mb-1">
+                                Línea Directa de Emergencia
+                            </p>
+                            <div class="flex items-center justify-center gap-2 my-1">
+                                <span class="text-2xl sm:text-3xl font-heading font-extrabold text-white tracking-wider select-all" id="phone-number-text">
+                                    50566272
+                                </span>
+                            </div>
+                            <div class="mt-3 flex items-center justify-center gap-2">
+                                <a href="tel:50566272" class="flex-1 py-2 px-3 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-colors">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.07 21 3 13.93 3 5a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+                                    </svg>
+                                    Marcar Ahora
+                                </a>
+                                <button onclick="copyPhoneNumber('50566272')" class="py-2 px-3 rounded-lg bg-white/10 hover:bg-white/20 border border-white/30 text-white text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition-colors">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                    </svg>
+                                    <span id="copy-btn-label">Copiar</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Botón 2: CHATEAR POR WHATSAPP -->
+                        <a 
+                            href="https://wa.me/50250566272" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="btn-whatsapp w-full py-3.5 px-6 rounded-lg flex items-center justify-center gap-2.5 text-[#4ade80] hover:text-white font-heading font-semibold text-xs sm:text-sm tracking-wider uppercase"
+                        >
+                            <!-- Ícono oficial de WhatsApp SVG -->
+                            <svg class="w-5 h-5 fill-current flex-shrink-0" viewBox="0 0 24 24">
+                                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.188-1.361a9.923 9.923 0 004.843 1.258h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0012.031 2zm5.823 14.132c-.246.693-1.434 1.325-1.986 1.408-.508.076-1.15.108-1.856-.116-.429-.136-.979-.318-1.685-.623-2.966-1.281-4.903-4.267-5.051-4.464-.148-.197-1.206-1.605-1.206-3.062 0-1.457.763-2.173 1.034-2.469.271-.296.591-.37.788-.37.197 0 .394.002.566.01.182.009.426-.069.666.508.246.592.837 2.042.911 2.19.074.148.123.32.025.518-.099.197-.148.32-.296.493-.148.173-.311.386-.444.518-.148.148-.302.309-.13.605.173.296.767 1.265 1.647 2.049 1.132 1.009 2.086 1.322 2.382 1.47.296.148.468.123.641-.074.173-.197.739-.863.936-1.159.197-.296.394-.247.665-.148.271.099 1.724.813 2.02.961.296.148.493.222.567.345.074.124.074.715-.172 1.408z"/>
+                            </svg>
+                            <span>CHATEAR POR WHATSAPP</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN DE TRES TARJETAS DE SERVICIOS -->
+            <section class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+
+                    <!-- TARJETA 1 (Botón 1): RESIDENCIAL -->
+                    <article class="service-card rounded-xl p-6 sm:p-7 flex flex-col justify-between text-center">
+                        <div>
+                            <!-- Ícono Casa Blanco -->
+                            <div class="w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                                <svg class="w-12 h-12 text-white drop-shadow-[0_2px_6px_rgba(255,255,255,0.2)]" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z"/>
+                                    <path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z"/>
+                                </svg>
+                            </div>
+
+                            <h3 class="font-heading font-bold text-xl sm:text-2xl text-white mb-5">
+                                Residencial
+                            </h3>
+
+                            <ul class="text-left space-y-2.5 text-sm sm:text-[15px] text-slate-200 mb-7 px-1">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-white mt-1 text-xs">♦</span>
+                                    <span>Reparación y cambio de chapas</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-white mt-1 text-xs">♦</span>
+                                    <span>Llaves perdidas</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-white mt-1 text-xs">♦</span>
+                                    <span>Cambio de registro</span>
+                                </li>
+                                    <li class="flex items-start gap-2.5">
+                                    <span class="text-white mt-1 text-xs">♦</span>
+                                    <span>Apertura de puertas</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="pt-2">
+                            <button 
+                                onclick="navigateTo('residencial')" 
+                                class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-lg bg-white/10 hover:bg-steel-btn border border-white/60 hover:border-white text-white text-sm font-medium underline underline-offset-4 transition-all cursor-pointer w-full sm:w-auto"
+                            >
+                                <span>Ver detalles</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- TARJETA 2 (Botón 2): AUTOMOTRIZ -->
+                    <article class="service-card rounded-xl p-6 sm:p-7 flex flex-col justify-between text-center">
+                        <div>
+                            <!-- Ícono Auto con ondas de señal Blanco -->
+                            <div class="w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                                <svg class="w-14 h-14 text-white drop-shadow-[0_2px_6px_rgba(255,255,255,0.2)]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                    <!-- Ondas de llave/transponder -->
+                                    <path stroke-linecap="round" d="M7.5 5.5C9.8 3.8 14.2 3.8 16.5 5.5" opacity="0.6"/>
+                                    <path stroke-linecap="round" d="M5.5 3.5C9 1 15 1 18.5 3.5" opacity="0.35"/>
+                                    <!-- Silueta frontal de vehículo -->
+                                    <path fill="currentColor" stroke="none" d="M18.92 9.01C18.72 8.42 18.16 8 17.5 8h-11c-.66 0-1.21.42-1.42 1.01L3 15v6c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-6l-2.08-5.99zM6.5 17c-.83 0-1.5-.67-1.5-1.5S5.67 14 6.5 14s1.5.67 1.5 1.5S7.33 17 6.5 17zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 12l1.5-3h11l1.5 3H5z"/>
+                                </svg>
+                            </div>
+
+                            <h3 class="font-heading font-bold text-xl sm:text-2xl text-white mb-5">
+                                Automotriz
+                            </h3>
+
+                            <ul class="text-left space-y-2.5 text-sm sm:text-[15px] text-slate-200 mb-7 px-1">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-white mt-1 text-xs">♦</span>
+                                    <span>Reemplazo de Llaves</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-white mt-1 text-xs">♦</span>
+                                    <span>Programación de Controles y llaves</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-white mt-1 text-xs">♦</span>
+                                    <span>Apertura de Vehículos</span>
+                                </li>
+ <li class="flex items-start gap-2.5">
+                                    <span class="text-white mt-1 text-xs">♦</span>
+                                    <span>Llaves para motocicletas</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="pt-2">
+                            <button 
+                                onclick="navigateTo('automotriz')" 
+                                class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-lg bg-white/10 hover:bg-steel-btn border border-white/60 hover:border-white text-white text-sm font-medium underline underline-offset-4 transition-all cursor-pointer w-full sm:w-auto"
+                            >
+                                <span>Ver detalles</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- TARJETA 3 (Botón 3): COMERCIAL -->
+                    <article class="service-card rounded-xl p-6 sm:p-7 flex flex-col justify-between text-center">
+                        <div>
+                            <!-- Ícono Edificio Comercial Blanco -->
+                            <div class="w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                                <svg class="w-12 h-12 text-white drop-shadow-[0_2px_6px_rgba(255,255,255,0.2)]" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M4 21V5a2 2 0 012-2h12a2 2 0 012 2v16h2v2H2v-2h2zm4-14v2h3V7H8zm5 0v2h3V7h-3zm-5 4v2h3v-2H8zm5 0v2h3v-2h-3zm-5 4v2h3v-2H8zm5 0v2h3v-2h-3zm-3 4v2h4v-2h-4z"/>
+                                </svg>
+                            </div>
+
+                            <h3 class="font-heading font-bold text-xl sm:text-2xl text-white mb-5">
+                                Comercial
+                            </h3>
+
+                            <ul class="text-left space-y-2.5 text-sm sm:text-[15px] text-slate-200 mb-7 px-1">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-white mt-1 text-xs">♦</span>
+                                    <span>Cerraduras de Alta Seguridad</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-white mt-1 text-xs">♦</span>
+                                    <span>Sistemas Maestro</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-white mt-1 text-xs">♦</span>
+                                    <span>Control de Acceso</span>
+                                </li>
+                                 <li class="flex items-start gap-2.5">
+                                    <span class="text-white mt-1 text-xs">♦</span>
+                                    <span>Apertura de cajas fuertes</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="pt-2">
+                            <button 
+                                onclick="navigateTo('comercial')" 
+                                class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-lg bg-white/10 hover:bg-steel-btn border border-white/60 hover:border-white text-white text-sm font-medium underline underline-offset-4 transition-all cursor-pointer w-full sm:w-auto"
+                            >
+                                <span>Ver detalles</span>
+                            </button>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- SECCIÓN UBICACIÓN Y MAPA DE GOOGLE MAPS -->
+            <section id="ubicacion" class="max-w-5xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16">
+                <h2 class="font-heading font-bold text-2xl sm:text-3xl text-white mb-6">
+                    Visítenos en Quetzaltenango
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+                    <!-- Mapa interactivo de Google Maps (7 columnas en desktop) -->
+                    <div class="md:col-span-7 w-full rounded-xl overflow-hidden border-2 border-white/70 shadow-2xl bg-slate-800 h-64 sm:h-72 relative">
+                         <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d482.06688144542596!2d-91.5227109286934!3d14.851330369012988!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x858e992e4a8d646d%3A0x5e7127134fa1e16e!2sCerrajeria%20Rios!5e0!3m2!1ses-419!2sgt!4v1796935802277!5m2!1ses-419!2sgt" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                            
+                    </div>
+
+                    <!-- Texto informativo a la derecha del mapa (5 columnas en desktop) -->
+                    <div class="md:col-span-5 flex flex-col justify-center space-y-4">
+                        <p class="text-lg sm:text-xl text-slate-100 leading-relaxed font-normal">
+                            Nuestra oficina principal en <strong class="text-white font-semibold">19 avenida 14-16 Zona 3</strong> sirviendo a todo Quetzaltenango.
+                        </p>
+                        <div class="pt-1 flex flex-wrap gap-3">
+                            
+                           <a 
+
+                                href="https://www.google.com/maps/place/Cerrajeria+Rios/@14.8513304,-91.5247226,17z/data=!3m1!4b1!4m6!3m5!1s0x858e992e4a8d646d:0x5e7127134fa1e16e!8m2!3d14.8513304!4d-91.5221477!16s%2Fg%2F11ww6rm0rd?authuser=0&entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-steel-btn hover:bg-steel-hover border border-white/60 text-white text-sm font-medium transition-colors"
+                            >
+                                <svg class="w-4 h-4 text-sky-300" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+                                </svg>
+                                <span>Cómo llegar en Google Maps</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- SUBPÁGINA 1: CERRAJERÍA RESIDENCIAL                                  -->
+        <!-- =================================================================== -->
+        <div id="view-residencial" class="hidden animate-view max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+            <!-- Botón superior para regresar -->
+            <button onclick="navigateTo('home')" class="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-steel-btn border border-white/50 text-white text-sm font-medium transition-all">
+                <span>← Volver al Inicio</span>
+            </button>
+
+            <div class="service-card rounded-2xl p-6 sm:p-10 text-left">
+                <!-- Encabezado de la Subpágina -->
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4 pb-6 border-b border-white/15">
+                    <div class="w-16 h-16 rounded-xl bg-steel-btn/80 border border-white/60 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-9 h-9 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z"/>
+                            <path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-white">
+                            Cerrajería Residencial
+                        </h2>
+                        <p class="mt-1 text-sky-300 font-heading font-bold text-sm sm:text-base tracking-wide uppercase">
+                            ¡PROTEGE LO QUE MÁS IMPORTA: TU HOGAR Y TU FAMILIA!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Descripción -->
+                <div class="mt-6 space-y-3 text-slate-200 text-base sm:text-lg leading-relaxed">
+                    <p class="font-medium text-white">
+                        Soluciones de seguridad para casas, departamentos y residencias.
+                    </p>
+                    <p>
+                        ¿Perdiste las llaves de tu casa? ¿Quieres mejorar la seguridad de tu hogar o necesitas una apertura de emergencia? Estamos aquí para brindarte la tranquilidad y confianza que tu familia merece.
+                    </p>
+                </div>
+
+                <!-- Nuestros Servicios Residenciales -->
+                <div class="mt-8">
+                    <h3 class="font-heading font-bold text-xl text-white mb-4 flex items-center gap-2">
+                        <span class="w-2 h-6 bg-sky-400 rounded-full inline-block"></span>
+                        Nuestros Servicios Residenciales:
+                    </h3>
+                    <ul class="space-y-3 text-slate-200 text-sm sm:text-base">
+                        <li class="bg-white/5 border border-white/10 rounded-xl p-4 flex items-start gap-3">
+                            <span class="text-sky-400 font-bold mt-0.5">✓</span>
+                            <div>
+                                <strong class="text-white">Apertura de Puertas:</strong> Servicio rápido sin dañar tus puertas ni marcos.
+                            </div>
+                        </li>
+                        <li class="bg-white/5 border border-white/10 rounded-xl p-4 flex items-start gap-3">
+                            <span class="text-sky-400 font-bold mt-0.5">✓</span>
+                            <div>
+                                <strong class="text-white">Instalación y Cambio de Chapas:</strong> Marcas de alta seguridad, cerraduras digitales y tradicionales.
+                            </div>
+                        </li>
+                        <li class="bg-white/5 border border-white/10 rounded-xl p-4 flex items-start gap-3">
+                            <span class="text-sky-400 font-bold mt-0.5">✓</span>
+                            <div>
+                                <strong class="text-white">Mantenimiento y Reparación:</strong> Ajuste de chapas, pasadores, manijas y mecanismos desgastados.
+                            </div>
+                        </li>
+                        <li class="bg-white/5 border border-white/10 rounded-xl p-4 flex items-start gap-3">
+                            <span class="text-sky-400 font-bold mt-0.5">✓</span>
+                            <div>
+                                <strong class="text-white">Duplicado de Llaves:</strong> Llaves para puertas principales, portones, candados y muebles.
+                            </div>
+                        </li>
+                        <li class="bg-white/5 border border-white/10 rounded-xl p-4 flex items-start gap-3">
+                            <span class="text-sky-400 font-bold mt-0.5">✓</span>
+                            <div>
+                                <strong class="text-white">Cambio o unificación de registros:</strong> Usa una sola llave para abrir varias puertas de tu hogar.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ¿Por qué elegirnos? -->
+                <div class="mt-8">
+                    <h3 class="font-heading font-bold text-xl text-white mb-4 flex items-center gap-2">
+                        <span class="w-2 h-6 bg-emerald-400 rounded-full inline-block"></span>
+                        ¿Por qué elegirnos?
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-[#071622]/80 border border-white/20 rounded-xl p-4">
+                            <h4 class="font-bold text-white text-base mb-1">Atención de Emergencias</h4>
+                            <p class="text-sm text-slate-300">Respuesta rápida cuando más lo necesitas.</p>
+                        </div>
+                        <div class="bg-[#071622]/80 border border-white/20 rounded-xl p-4">
+                            <h4 class="font-bold text-white text-base mb-1">Técnicos de Confianza</h4>
+                            <p class="text-sm text-slate-300">Trabajo limpio, discreto y 100% garantizado.</p>
+                        </div>
+                        <div class="bg-[#071622]/80 border border-white/20 rounded-xl p-4">
+                            <h4 class="font-bold text-white text-base mb-1">Asesoría en Seguridad</h4>
+                            <p class="text-sm text-slate-300">Te ayudamos a elegir la mejor opción según tu presupuesto.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Caja de Contacto Destacado -->
+                <div class="mt-8 bg-gradient-to-r from-[#13334e] to-[#0c2438] border border-white/40 rounded-xl p-6">
+                    <p class="font-heading font-bold text-lg sm:text-xl text-white mb-3">
+                        📞 ¡Contáctanos hoy y asegura tu hogar!
+                    </p>
+                    <div class="space-y-2 text-base text-slate-100">
+                        <p class="flex flex-wrap items-center gap-2">
+                            <span>📱 <strong>Teléfono / WhatsApp:</strong></span>
+                            <a href="tel:50566272" class="text-sky-300 hover:text-white font-bold underline">50566272</a>
+                            <span class="text-white/40">|</span>
+                            <a href="https://wa.me/50250566272" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-whatsapp/20 border border-whatsapp text-[#4ade80] hover:bg-whatsapp hover:text-navy-950 text-xs font-bold transition-colors">
+                                Abrir WhatsApp
+                            </a>
+                        </p>
+                        <p>
+                            📍 <strong>Ubicación:</strong> 19 avenida zona 3 de Xela
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Botón inferior de regreso -->
+                <div class="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
+                    <button onclick="navigateTo('home')" class="btn-call px-6 py-3 rounded-lg text-white font-semibold text-sm">
+                        ← Volver al Inicio
+                    </button>
+                    <div class="flex gap-3 text-xs sm:text-sm">
+                        <button onclick="navigateTo('automotriz')" class="text-sky-300 hover:text-white underline">Ver Automotriz →</button>
+                        <button onclick="navigateTo('comercial')" class="text-sky-300 hover:text-white underline">Ver Comercial →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- SUBPÁGINA 2: CERRAJERÍA AUTOMOTRIZ                                   -->
+        <!-- =================================================================== -->
+        <div id="view-automotriz" class="hidden animate-view max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+            <!-- Botón superior para regresar -->
+            <button onclick="navigateTo('home')" class="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-steel-btn border border-white/50 text-white text-sm font-medium transition-all">
+                <span>← Volver al Inicio</span>
+            </button>
+
+            <div class="service-card rounded-2xl p-6 sm:p-10 text-left">
+                <!-- Encabezado de la Subpágina -->
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4 pb-6 border-b border-white/15">
+                    <div class="w-16 h-16 rounded-xl bg-steel-btn/80 border border-white/60 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-white">
+                            Cerrajería Automotriz
+                        </h2>
+                        <p class="mt-1 text-sky-300 font-heading font-bold text-sm sm:text-base tracking-wide uppercase">
+                            ESPECIALISTAS EN CERRAJERÍA VEHICULAR
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Descripción -->
+                <div class="mt-6 space-y-3 text-slate-200 text-base sm:text-lg leading-relaxed">
+                    <p class="font-medium text-white">
+                        Rápido, seguro para tu automóvil o motocicleta.
+                    </p>
+                    <p>
+                        ¿Te quedaste fuera de tu vehículo? ¿Perdiste tu llave con chip o necesitas una copia para emergencias? Contamos con tecnología de vanguardia para resolver cualquier inconveniente con tu vehículo y motocicleta.
+                    </p>
+                </div>
+
+                <!-- Nuestros Servicios Automotrices -->
+                <div class="mt-8">
+                    <h3 class="font-heading font-bold text-xl text-white mb-4 flex items-center gap-2">
+                        <span class="w-2 h-6 bg-sky-400 rounded-full inline-block"></span>
+                        Nuestros Servicios Automotrices:
+                    </h3>
+                    <ul class="space-y-3 text-slate-200 text-sm sm:text-base">
+                        <li class="bg-white/5 border border-white/10 rounded-xl p-4 flex items-start gap-3">
+                            <span class="text-sky-400 font-bold mt-0.5">✓</span>
+                            <div>
+                                <strong class="text-white">Apertura de Vehículos de Emergencia:</strong> Apertura para cualquier marca y modelo.
+                            </div>
+                        </li>
+                        <li class="bg-white/5 border border-white/10 rounded-xl p-4 flex items-start gap-3">
+                            <span class="text-sky-400 font-bold mt-0.5">✓</span>
+                            <div>
+                                <strong class="text-white">Programación de Llaves con Chip (Transponder):</strong> Duplicados y elaboración desde cero en caso de pérdida total.
+                            </div>
+                        </li>
+                        <li class="bg-white/5 border border-white/10 rounded-xl p-4 flex items-start gap-3">
+                            <span class="text-sky-400 font-bold mt-0.5">✓</span>
+                            <div>
+                                <strong class="text-white">Reparación y Cambio de Llaves Smart Key / Keyless:</strong> Controladores, llaves de presencia y carcasas.
+                            </div>
+                        </li>
+                        <li class="bg-white/5 border border-white/10 rounded-xl p-4 flex items-start gap-3">
+                            <span class="text-sky-400 font-bold mt-0.5">✓</span>
+                            <div>
+                                <strong class="text-white">Reparación de Switches de Encendido y Chapas:</strong> Corrección de llaves atoradas o mecanismos desgastados.
+                            </div>
+                        </li>
+                        <li class="bg-white/5 border border-white/10 rounded-xl p-4 flex items-start gap-3">
+                            <span class="text-sky-400 font-bold mt-0.5">✓</span>
+                            <div>
+                                <strong class="text-white">Cambio de Baterías y Reparación de Controles:</strong> Reemplazo de carcasas dañadas y restauración de botones.
+                            </div>
+                        </li>
+                        <li class="bg-white/5 border border-white/10 rounded-xl p-4 flex items-start gap-3">
+                            <span class="text-sky-400 font-bold mt-0.5">✓</span>
+                            <div>
+                                <strong class="text-white">Instalación de Alarma:</strong> Mayor seguridad para tu vehículo.
+                            </div>
+                        </li>
+                        <li class="bg-white/5 border border-white/10 rounded-xl p-4 flex items-start gap-3">
+                            <span class="text-sky-400 font-bold mt-0.5">✓</span>
+                            <div>
+                                <strong class="text-white">Instalación de GPS:</strong> Sigue la ubicación de tu vehículo en tiempo real y apágalo a distancia.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ¿Por qué elegirnos? -->
+                <div class="mt-8">
+                    <h3 class="font-heading font-bold text-xl text-white mb-4 flex items-center gap-2">
+                        <span class="w-2 h-6 bg-emerald-400 rounded-full inline-block"></span>
+                        ¿Por qué elegirnos?
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-[#071622]/80 border border-white/20 rounded-xl p-4">
+                            <h4 class="font-bold text-white text-base mb-1">Equipamiento de Última Generación</h4>
+                            <p class="text-sm text-slate-300">Programación electrónica compatible con la mayoría de marcas.</p>
+                        </div>
+                        <div class="bg-[#071622]/80 border border-white/20 rounded-xl p-4">
+                            <h4 class="font-bold text-white text-base mb-1">Servicio a Domicilio / En Sitio</h4>
+                            <p class="text-sm text-slate-300">Nos desplazamos a donde se encuentre tu vehículo.</p>
+                        </div>
+                        <div class="bg-[#071622]/80 border border-white/20 rounded-xl p-4">
+                            <h4 class="font-bold text-white text-base mb-1">Ahorro Garantizado</h4>
+                            <p class="text-sm text-slate-300">Alternativa rápida y más económica que las agencias automotrices.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Caja de Contacto Destacado -->
+                <div class="mt-8 bg-gradient-to-r from-[#13334e] to-[#0c2438] border border-white/40 rounded-xl p-6">
+                    <p class="font-heading font-bold text-lg sm:text-xl text-white mb-3">
+                        📞 ¡No te quedes varado! Llámanos ahora.
+                    </p>
+                    <div class="space-y-2 text-base text-slate-100">
+                        <p class="flex flex-wrap items-center gap-2">
+                            <span>📱 <strong>Teléfono / WhatsApp:</strong></span>
+                            <a href="tel:50566272" class="text-sky-300 hover:text-white font-bold underline">50566272</a>
+                            <span class="text-white/40">|</span>
+                            <a href="https://wa.me/50250566272" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-whatsapp/20 border border-whatsapp text-[#4ade80] hover:bg-whatsapp hover:text-navy-950 text-xs font-bold transition-colors">
+                                Abrir WhatsApp
+                            </a>
+                        </p>
+                        <p>
+                            📍 <strong>Atención en taller y servicio a domicilio.</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Botón inferior de regreso -->
+                <div class="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
+                    <button onclick="navigateTo('home')" class="btn-call px-6 py-3 rounded-lg text-white font-semibold text-sm">
+                        ← Volver al Inicio
+                    </button>
+                    <div class="flex gap-3 text-xs sm:text-sm">
+                        <button onclick="navigateTo('residencial')" class="text-sky-300 hover:text-white underline">← Ver Residencial</button>
+                        <button onclick="navigateTo('comercial')" class="text-sky-300 hover:text-white underline">Ver Comercial →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================================================================== -->
+        <!-- SUBPÁGINA 3: CERRAJERÍA COMERCIAL                                    -->
+        <!-- =================================================================== -->
+        <div id="view-comercial" class="hidden animate-view max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+            <!-- Botón superior para regresar -->
+            <button onclick="navigateTo('home')" class="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-steel-btn border border-white/50 text-white text-sm font-medium transition-all">
+                <span>← Volver al Inicio</span>
+            </button>
+
+            <div class="service-card rounded-2xl p-6 sm:p-10 text-left">
+                <!-- Encabezado de la Subpágina -->
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4 pb-6 border-b border-white/15">
+                    <div class="w-16 h-16 rounded-xl bg-steel-btn/80 border border-white/60 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-9 h-9 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M4 21V5a2 2 0 012-2h12a2 2 0 012 2v16h2v2H2v-2h2zm4-14v2h3V7H8zm5 0v2h3V7h-3zm-5 4v2h3v-2H8zm5 0v2h3v-2h-3zm-5 4v2h3v-2H8zm5 0v2h3v-2h-3zm-3 4v2h4v-2h-4z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-white">
+                            Cerrajería Comercial
+                        </h2>
+                        <p class="mt-1 text-sky-300 font-heading font-bold text-sm sm:text-base tracking-wide uppercase">
+                            SEGURIDAD Y CONTROL PARA TU NEGOCIO O EMPRESA
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Descripción -->
+                <div class="mt-6 space-y-3 text-slate-200 text-base sm:text-lg leading-relaxed">
+                    <p class="font-medium text-white">
+                        Soluciones profesionales en accesos y protección para comercios, oficinas e industrias.
+                    </p>
+                    <p>
+                        Mantén resguardados los bienes de tu empresa, empleados y clientes. Asesoría y soluciones de seguridad diseñados a la medida de tu negocio.
+                    </p>
+                </div>
+
+                <!-- Nuestros Servicios Comerciales -->
+                <div class="mt-8">
+                    <h3 class="font-heading font-bold text-xl text-white mb-4 flex items-center gap-2">
+                        <span class="w-2 h-6 bg-sky-400 rounded-full inline-block"></span>
+                        Nuestros Servicios Comerciales:
+                    </h3>
+                    <ul class="space-y-3 text-slate-200 text-sm sm:text-base">
+                        <li class="bg-white/5 border border-white/10 rounded-xl p-4 flex items-start gap-3">
+                            <span class="text-sky-400 font-bold mt-0.5">✓</span>
+                            <div>
+                                <strong class="text-white">Sistemas de unificación de Llaves:</strong> Diseñamos jerarquías de acceso (una llave maestra abre la puerta principal, mientras que los empleados solo acceden a sus áreas asignadas).
+                            </div>
+                        </li>
+                        <li class="bg-white/5 border border-white/10 rounded-xl p-4 flex items-start gap-3">
+                            <span class="text-sky-400 font-bold mt-0.5">✓</span>
+                            <div>
+                                <strong class="text-white">Cerraduras de Alta Seguridad y Uso Rudo:</strong> Instalación de barras antipánico, brazos hidráulicos y cerrojos comerciales.
+                            </div>
+                        </li>
+                        <li class="bg-white/5 border border-white/10 rounded-xl p-4 flex items-start gap-3">
+                            <span class="text-sky-400 font-bold mt-0.5">✓</span>
+                            <div>
+                                <strong class="text-white">Control de Acceso Electrónico:</strong> Chapas digitales, teclados numéricos y lecturas biométricas/tarjetas, apertura a distancia e intercomunicadores. Ideales para Airbnb, apartamentos y oficinas.
+                            </div>
+                        </li>
+                        <li class="bg-white/5 border border-white/10 rounded-xl p-4 flex items-start gap-3">
+                            <span class="text-sky-400 font-bold mt-0.5">✓</span>
+                            <div>
+                                <strong class="text-white">Apertura de Cajas Fuertes:</strong> Aperturas de cajas fuertes y archivadores, cambio de chapas y llaves perdidas de muebles de oficina y candados.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ¿Por qué elegirnos? -->
+                <div class="mt-8">
+                    <h3 class="font-heading font-bold text-xl text-white mb-4 flex items-center gap-2">
+                        <span class="w-2 h-6 bg-emerald-400 rounded-full inline-block"></span>
+                        ¿Por qué elegirnos?
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-[#071622]/80 border border-white/20 rounded-xl p-4">
+                            <h4 class="font-bold text-white text-base mb-1">Facturación y Garantía</h4>
+                            <p class="text-sm text-slate-300">Cumplimos con los requerimientos corporativos y fiscales.</p>
+                        </div>
+                        <div class="bg-[#071622]/80 border border-white/20 rounded-xl p-4">
+                            <h4 class="font-bold text-white text-base mb-1">Atención Personalizada</h4>
+                            <p class="text-sm text-slate-300">Evaluamos las vulnerabilidades de tus instalaciones.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Caja de Contacto Destacado -->
+                <div class="mt-8 bg-gradient-to-r from-[#13334e] to-[#0c2438] border border-white/40 rounded-xl p-6">
+                    <p class="font-heading font-bold text-lg sm:text-xl text-white mb-3">
+                        📞 ¡Protege la inversión de tu negocio!
+                    </p>
+                    <div class="space-y-2 text-base text-slate-100">
+                        <p class="flex flex-wrap items-center gap-2">
+                            <span>📱 <strong>Teléfono / WhatsApp:</strong></span>
+                            <a href="tel:50566272" class="text-sky-300 hover:text-white font-bold underline">50566272</a>
+                            <span class="text-white/40">|</span>
+                            <a href="https://wa.me/50250566272" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-whatsapp/20 border border-whatsapp text-[#4ade80] hover:bg-whatsapp hover:text-navy-950 text-xs font-bold transition-colors">
+                                Abrir WhatsApp
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Botón inferior de regreso -->
+                <div class="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
+                    <button onclick="navigateTo('home')" class="btn-call px-6 py-3 rounded-lg text-white font-semibold text-sm">
+                        ← Volver al Inicio
+                    </button>
+                    <div class="flex gap-3 text-xs sm:text-sm">
+                        <button onclick="navigateTo('residencial')" class="text-sky-300 hover:text-white underline">← Ver Residencial</button>
+                        <button onclick="navigateTo('automotriz')" class="text-sky-300 hover:text-white underline">← Ver Automotriz</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== PIE DE PÁGINA (FOOTER) ==================== -->
+    <footer class="w-full bg-[#06111b] border-t border-white/15 py-6 px-4 text-center">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-sm sm:text-base text-slate-200">
+            <a href="tel:50566272" class="inline-flex items-center gap-2 hover:text-sky-300 transition-colors font-medium">
+                <span>📞</span>
+                <span>50566272</span>
+            </a>
+            <span class="hidden sm:inline text-white/30">|</span>
+           
+               <a href="https://www.instagram.com/cerrajeria.rios?psln=MWJsZTJrejJxbHR0aQ==" target="_blank" rel="noopener noreferrer">
+  <img src="instagram.png" alt="Instagram" width="32" height="32">
+</a>
+<a href="https://www.facebook.com/share/1H8SMWjxVs/" target="_blank" rel="noopener noreferrer">
+  <img src="facebook.png" alt="Facebook" width="32" height="32">
+</a>
+<a href="https://www.tiktok.com/@cerrajeria.rioss?_r=1&_t=ZS-9AkdTOnLx8G" target="_blank" rel="noopener noreferrer">
+  <img src="tiktok.png" alt="TikTok" width="32" height="32">
+</a>
+            </a>
+        </div>
+        <p class="mt-3 text-xs text-slate-500">
+            © <span id="current-year"></span> Cerrajería Ríos · Quetzaltenango, Guatemala. Todos los derechos reservados.
+        </p>
+    </footer>
+
+    <!-- Notificación Toast para copia de número -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden bg-emerald-600 text-white px-4 py-2.5 rounded-lg shadow-xl border border-white/30 text-sm font-medium items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+        <span>Número 50566272 copiado al portapapeles</span>
+    </div>
+
+    <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+    <script>
+        // Establecer año actual en el footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        /**
+         * Muestra u oculta el número 50566272 al presionar el botón "LLAMAR AHORA"
+         */
+        function toggleCallNumber() {
+            const panel = document.getElementById('call-number-panel');
+            if (panel.classList.contains('hidden')) {
+                panel.classList.remove('hidden');
+            } else {
+                panel.classList.add('hidden');
+            }
+        }
+
+        /**
+         * Copia el número telefónico al portapapeles de forma segura (compatible con iframes)
+         */
+        function copyPhoneNumber(numberText) {
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = numberText;
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                // Feedback visual en el botón y toast
+                const label = document.getElementById('copy-btn-label');
+                const toast = document.getElementById('toast-notification');
+                if (label) label.textContent = '¡Copiado!';
+                if (toast) {
+                    toast.classList.remove('hidden');
+                    toast.classList.add('flex');
+                }
+
+                setTimeout(() => {
+                    if (label) label.textContent = 'Copiar';
+                    if (toast) {
+                        toast.classList.add('hidden');
+                        toast.classList.remove('flex');
+                    }
+                }, 2500);
+            } catch (err) {
+                console.error('Error al copiar el número:', err);
+            }
+        }
+
+        /**
+         * Navegación SPA entre la vista principal ('home') y las 3 páginas secundarias:
+         * 'residencial', 'automotriz', 'comercial'
+         */
+        function navigateTo(viewName) {
+            const views = ['home', 'residencial', 'automotriz', 'comercial'];
+            const headerBackBtn = document.getElementById('header-back-btn');
+            const headerQuickLinks = document.getElementById('header-quick-links');
+
+            views.forEach(view => {
+                const el = document.getElementById(`view-${view}`);
+                if (el) {
+                    if (view === viewName) {
+                        el.classList.remove('hidden');
+                    } else {
+                        el.classList.add('hidden');
+                    }
+                }
+            });
+
+            // Mostrar botón "Volver al Inicio" en el encabezado cuando estemos en una subpágina
+            if (viewName === 'home') {
+                headerBackBtn.classList.add('hidden');
+                headerBackBtn.classList.remove('inline-flex');
+                if (headerQuickLinks) headerQuickLinks.classList.remove('md:hidden');
+            } else {
+                headerBackBtn.classList.remove('hidden');
+                headerBackBtn.classList.add('inline-flex');
+            }
+
+            // Desplazar suavemente hacia arriba al cambiar de vista
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
